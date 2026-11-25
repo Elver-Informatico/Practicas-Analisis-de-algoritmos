@@ -88,14 +88,36 @@ int search_dictionary(PDICT pdict, int key, int *ppos, pfunc_search method){
 }
 
 int bin_search(int *table, int F, int L, int key, int *ppos){
+    int M, OB = 0;
+
+    if(!table || !ppos) {
+        return ERR;
+    }
+
+    if(F > L) {
+        *ppos = NOT_FOUND;
+    }
     
-    
-    /*si T==NULL : return NULL;
-    si info(T)==k : return T;
-    si k<info(T) :
-    return Buscar(k,izq(T));
-    si k>info(T) :
-    return Buscar(k,der(T));*/
+    M = (F + L) / 2;
+
+    if(table[M] == key) {
+        *ppos = M;
+        return 1;
+    }
+
+    if(key < table[M]) {
+        OB = bin_search(table, F, M-1, key, ppos);
+    }
+
+    if(key > table[M]) {
+        OB = bin_search(table, M+1, L, key, ppos);
+    }
+
+    if(OB == ERR) {
+        return ERR;
+    }
+
+    return 1 + OB;
 }
 
 int lin_search(int *table, int F, int L, int key, int *ppos){
@@ -105,49 +127,40 @@ int lin_search(int *table, int F, int L, int key, int *ppos){
         return ERR;
     }
 
-    if(F = L) {
-        ppos = F;
-        return 1;
-    }
-
     for(i=F; i < L; i++){
         OB++;
         if(table[i] == key){
-            ppos = i;
+            *ppos = i;
             return OB;
         }
-        ppos = NOT_FOUND;
+        *ppos = NOT_FOUND;
         return OB;
     }
     return ERR;
 }
 
 int lin_auto_search(int *table, int F, int L, int key, int *ppos){
-    int i, j, OB = 0;
-    int *temp = NULL;
+    int i, j, temp,OB = 0;
 
     if(F > L || !table || !ppos){
         return ERR;
     }
-
-    if(F = L) {
-        ppos = F;
-        return 1;
-    }
     
     for(i=F; i < L; i++){
+        OB++;
         if(table[i] == key){
             if(i > F){
                 temp = table[i];
-                for(j=i; j > F+1; j--){
-                    OB++;
+                for(j=i; j > F; j--){
                     table[j] = table[j-1];
                 }
                 table[F] = temp;
             }
-            ppos = F;
+            *ppos = F;
+            return OB;
         }
     }
 
-    ppos = NOT_FOUND;
+    *ppos = NOT_FOUND;
+    return OB;
 }
