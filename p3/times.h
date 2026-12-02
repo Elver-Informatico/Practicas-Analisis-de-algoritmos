@@ -83,4 +83,13 @@ short save_time_table(char *file,
                       PTIME_AA times,
                       int n_times);
 
+
+short average_search_time(pfunc_search method,
+char order,
+int size,
+int n_perms,
+pfunc_key_generator generator,
+int n_keys,
+PTIME_AA ptime);
+
 #endif
