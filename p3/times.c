@@ -180,21 +180,76 @@ tiempo medio por b´usqueda y las estad´ısticas de operaciones b´asicas.
 8. Liberar las permutaciones, los diccionarios y la tabla de claves de b´usqueda.*/
 
 
-short average_search_time(pfunc_search method,char order,int size,int n_perms,pfunc_key_generator generator,int n_keys,PTIME_AA ptime)
+short average_search_time(pfunc_search method, char order, int size, int n_perms, pfunc_key_generator generator, int n_keys, PTIME_AA ptime)
 {
   int **perms;
-  int i;
+  int i, j;
+  PDICT *dict;
+  int *keys;
+  int res;
+  int index;
+  clock_t start, fin;
+  long operaciones = 0;
+  int min_ob = INT_MAX;
+  int max_ob = 0;
 
+  perms = generate_permutations(n_perms, size);
+  if (perms == NULL) return ERR;
 
-  perms= generate_permutations(n_perms, size);
+  dict = (PDICT *)malloc(n_perms * sizeof(PDICT));
+  if (dict == NULL) return ERR;
 
-  /*reservamos espacio para los n_perms diccionarios con capacidad size y order indicado*/
-  /*depende de order se hace un buqle normal o invertido*/
-
-  if(order== SORTED)
-  for (i=0; i< n_perms; i++)
+  for (i = 0; i < n_perms; i++)
   {
-      malloc(size * sizeof(DICT))
+    dict[i] = init_dictionary(size, order);
+    if (dict[i] == NULL) return ERR;
+    massive_insertion_dictionary(dict[i], perms[i], size);
   }
-  
+
+  keys = (int *)malloc(n_keys * sizeof(int));
+  if (keys == NULL) return ERR;
+  generator(keys, n_keys, size);
+
+  /* inicializar el cronometro */
+  start = clock();
+
+  /* buscar las claves de busqueda */
+  for (i = 0; i < n_perms; i++)
+  {
+    for (j = 0; j < n_keys; j++)
+    {
+      res = search_dictionary(dict[i], keys[j], &index, method);
+      if (res == ERR || index == NOT_FOUND) return ERR;
+
+      operaciones += res;
+      if (res < min_ob)
+      {
+        min_ob = res;
+      } 
+      if (res > max_ob)
+      {
+        max_ob = res;
+      } 
+    }
+  }
+
+  fin = clock();
+
+  ptime->size = size;
+  ptime->n_elems = n_perms * n_keys;
+  ptime->time = ((double)(fin - start) / CLOCKS_PER_SEC) / (n_perms * n_keys);
+  ptime->average_ob = (double)operaciones / (n_perms * n_keys);
+  ptime->min_ob = min_ob;
+  ptime->max_ob = max_ob;
+
+  for (i = 0; i < n_perms; i++)
+  {
+    free(perms[i]);
+    free_dictionary(dict[i]);
+  }
+  free(perms);
+  free(dict);
+  free(keys);
+
+  return OK;
 }
