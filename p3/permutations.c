@@ -12,6 +12,7 @@
 
 #include "permutations.h"
 #include <stdlib.h>
+#include "search.h"
 /***************************************************/
 /* Function: random_num Date: 23-9 */
 /* Authors: Pablo */
