@@ -253,3 +253,38 @@ short average_search_time(pfunc_search method, char order, int size, int n_perms
 
   return OK;
 }
+
+
+short generate_search_times(pfunc_search method, char order, char *file, int min_size, int max_size, int size_incr, int n_perms, pfunc_key_generator generator, int n_keys)
+{
+  int j = 0, n_times, size;
+  PTIME_AA ptime;
+
+  if (!method || !file || min_size < 1 || max_size < min_size || size_incr <= 0 || n_perms <= 0 || !generator || n_keys <= 0)
+    return ERR;
+
+  n_times = ((max_size - min_size) / size_incr) + 1;
+
+  ptime = (PTIME_AA)calloc(n_times, sizeof(TIME_AA));
+  if (!ptime)
+    return ERR;
+
+  for (size = min_size; size <= max_size; size += size_incr)
+  {
+    if (average_search_time(method, order, size, n_perms, generator, n_keys, &ptime[j]) == ERR)
+    {
+      free(ptime);
+      return ERR;
+    }
+    j++;
+  }
+
+  if (save_time_table(file, ptime, n_times) == ERR)
+  {
+    free(ptime);
+    return ERR;
+  }
+
+  free(ptime);
+  return OK;
+}
