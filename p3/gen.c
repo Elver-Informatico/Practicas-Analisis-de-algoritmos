@@ -88,23 +88,3 @@ void gaussian_key_generator(int *keys, int n_keys, int max)
 }
 
 
-/*REDACCION DE LA MEMORIA*/
-
-/** 
-
-En el generador uniforme todas las claves tienen la misma posibilidad de salir, en cambio en el potencial 
-lo mas habitual es que salgan las primeras claves y en el gaussiano suelen salir las claves que se encuanetran en la mitad del intervalo.
-
-lin_auto_search: En el generador uniforme intercambiar posiciones no sirve de nada porque todas las
- claves se piden por igual; en el potencial las claves más repetidas suben rápido al principio y el tiempo baja mucho; y en el gaussiano se consigue un resultado intermedio al agruparse las claves centrales al inicio de la tabla.
-
-lin_search: Si la tabla está desordenada los tres generadores tardan parecido porque las claves están repartidas
- al azar, mientras que si está ordenada el potencial es mucho más rápido porque las claves que más se buscan ya están al principio.
-
-bin_search: Los tres generadores ofrecen prácticamente el mismo rendimiento, ya que este algoritmo solo depende 
-del tamaño de la tabla y no de qué claves sean más frecuentes.
-
- Los generadores uniforme y gaussiano crean cada clave al instante mediante una fórmula directa,
- mientras que el potencial es bastante más lento al tener que ir sumando probabilidades en un bucle para cada clave.
-
-*/

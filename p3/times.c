@@ -180,7 +180,8 @@ tiempo medio por b´usqueda y las estad´ısticas de operaciones b´asicas.
 8. Liberar las permutaciones, los diccionarios y la tabla de claves de b´usqueda.*/
 
 
-short average_search_time(pfunc_search method, char order, int size, int n_perms, pfunc_key_generator generator, int n_keys, PTIME_AA ptime)
+short average_search_time(pfunc_search method, char order, int size, int n_perms,
+    pfunc_key_generator generator, int n_keys, PTIME_AA ptime)
 {
   int **perms;
   int i, j;
