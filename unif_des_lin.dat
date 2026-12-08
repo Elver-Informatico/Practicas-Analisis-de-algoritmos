@@ -1,0 +1,10 @@
+N:1000 | N_elems:1000000 | Time:0.000000233 | Average:500.543 | Min:1 | Max:1000
+N:2000 | N_elems:1000000 | Time:0.000000487 | Average:1000.758 | Min:1 | Max:2000
+N:3000 | N_elems:1000000 | Time:0.000000709 | Average:1502.106 | Min:1 | Max:3000
+N:4000 | N_elems:1000000 | Time:0.000000850 | Average:1997.348 | Min:1 | Max:4000
+N:5000 | N_elems:1000000 | Time:0.000001038 | Average:2499.312 | Min:1 | Max:5000
+N:6000 | N_elems:1000000 | Time:0.000001260 | Average:3003.776 | Min:1 | Max:6000
+N:7000 | N_elems:1000000 | Time:0.000001435 | Average:3498.619 | Min:1 | Max:7000
+N:8000 | N_elems:1000000 | Time:0.000001618 | Average:3996.843 | Min:1 | Max:8000
+N:9000 | N_elems:1000000 | Time:0.000001789 | Average:4500.687 | Min:1 | Max:9000
+N:10000 | N_elems:1000000 | Time:0.000001976 | Average:5002.292 | Min:1 | Max:10000
